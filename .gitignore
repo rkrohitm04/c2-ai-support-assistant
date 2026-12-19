@@ -152,3 +152,6 @@ backend/.runtime-venv/
 
 # C2 assessment spec/PDF distributed separately (not in public repo)
 docs/C2-Assesssment/
+
+# Local vector store
+backend/data/chroma_db/

@@ -29,6 +29,31 @@ class Settings(BaseSettings):
     )
     api_v1_prefix: str = Field(default="/api/v1", alias="API_V1_PREFIX")
 
+    gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
+    gemini_model: str = Field(default="gemini-4-hydrogen", alias="GEMINI_MODEL")
+    gemini_api_base_url: str = Field(
+        default="https://generativelanguage.googleapis.com/v1beta",
+        alias="GEMINI_API_BASE_URL",
+    )
+    embedding_model: str = Field(
+        default="all-MiniLM-L6-v2",
+        alias="EMBEDDING_MODEL",
+    )
+    chroma_persist_dir: str = Field(
+        default="./data/chroma_db",
+        alias="CHROMA_PERSIST_DIR",
+    )
+    rag_knowledge_dir: str = Field(
+        default="../data/support_assistant_rag_knowledge_base",
+        alias="RAG_KNOWLEDGE_DIR",
+    )
+    rag_min_similarity: float = Field(default=0.35, alias="RAG_MIN_SIMILARITY")
+    mcp_timeout_seconds: float = Field(default=10.0, alias="MCP_TIMEOUT_SECONDS")
+    memory_summary_threshold: int = Field(
+        default=10,
+        alias="MEMORY_SUMMARY_THRESHOLD",
+    )
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: object) -> object:

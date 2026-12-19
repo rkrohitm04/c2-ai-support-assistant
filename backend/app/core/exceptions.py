@@ -109,3 +109,35 @@ class BusinessValidationError(AppError):
         field: str | None = None,
     ) -> None:
         super().__init__(detail, code=code, field=field)
+
+
+class ForbiddenError(AppError):
+    """Caller is authenticated but lacks permission for the target resource."""
+
+    status_code = 403
+    default_code = "FORBIDDEN"
+
+    def __init__(
+        self,
+        detail: str = "You do not have permission to access this resource",
+        *,
+        code: str | None = None,
+        field: str | None = None,
+    ) -> None:
+        super().__init__(detail, code=code, field=field)
+
+
+class ServiceUnavailableError(AppError):
+    """Downstream AI, RAG, or MCP dependency is temporarily unavailable."""
+
+    status_code = 503
+    default_code = "SERVICE_UNAVAILABLE"
+
+    def __init__(
+        self,
+        detail: str = "Service temporarily unavailable",
+        *,
+        code: str | None = None,
+        field: str | None = None,
+    ) -> None:
+        super().__init__(detail, code=code, field=field)
