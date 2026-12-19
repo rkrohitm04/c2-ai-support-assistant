@@ -1,3 +1,4 @@
+import { useState } from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -13,12 +14,14 @@ import AddIcon from "@mui/icons-material/Add";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import ListAltOutlinedIcon from "@mui/icons-material/ListAltOutlined";
+import SmartToyOutlinedIcon from "@mui/icons-material/SmartToyOutlined";
 import { Link as RouterLink, Outlet, useLocation } from "react-router-dom";
 
 import { DEFAULT_USER_ID } from "../../api/client";
 import { getErrorMessage } from "../../api/errors";
 import { useExportTickets } from "../../hooks/useExportTickets";
 import { useUsers } from "../../hooks/useUsers";
+import { AssistantDrawer } from "../assistant/AssistantDrawer";
 import { ErrorAlert } from "../common/ErrorAlert";
 
 const DRAWER_WIDTH = 220;
@@ -50,6 +53,7 @@ const NAV_ITEMS = [
 
 export function AppLayout() {
   const location = useLocation();
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const { data: users = [] } = useUsers();
   const exportMutation = useExportTickets();
 
@@ -89,6 +93,13 @@ export function AppLayout() {
           >
             Logged in as: {activeUserLabel}
           </Typography>
+          <Button
+            color="inherit"
+            startIcon={<SmartToyOutlinedIcon />}
+            onClick={() => setAssistantOpen(true)}
+          >
+            AI Assistant
+          </Button>
           <Button
             color="inherit"
             startIcon={<FileDownloadOutlinedIcon />}
@@ -187,6 +198,7 @@ export function AppLayout() {
         ) : null}
         <Outlet />
       </Box>
+      <AssistantDrawer open={assistantOpen} onClose={() => setAssistantOpen(false)} />
     </Box>
   );
 }
